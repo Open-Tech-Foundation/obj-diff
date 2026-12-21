@@ -58,7 +58,7 @@ jobs:
       - name: Setup
         shell: bash
         run: |
-          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev
+          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/esdev@0.32.0/install.sh | bash -s -- --only=esdev
           echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
       - name: Build @opentf/obj-diff
         run: esdev build --target=library
@@ -116,7 +116,7 @@ jobs:
       - name: Setup
         shell: bash
         run: |
-          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev
+          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/esdev@0.32.0/install.sh | bash -s -- --only=esdev
           echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
       - name: Publish
         run: release publish --exclude-package @opentf/obj-diff

@@ -15,7 +15,7 @@ github_release_notes = "curated-changelog"
 [[setup]]
 jobs = ["publish"]
 run = [
-    "curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev",
+    "curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/esdev@0.32.0/install.sh | bash -s -- --only=esdev",
     'echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"',
 ]
 

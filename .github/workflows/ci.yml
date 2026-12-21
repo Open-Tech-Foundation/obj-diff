@@ -28,11 +28,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install esdev
         run: |
-          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/main/install.sh | bash -s -- --only=esdev
+          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/ES-Runtime/esdev@0.32.0/install.sh | bash -s -- --only=esdev
           echo "$HOME/.es-runtime/bin" >> "$GITHUB_PATH"
       - name: Install TSR
         run: |
-          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/tsr/main/install.sh | bash
+          curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/tsr/v0.7.0/install.sh | bash
           echo "$HOME/.tsr/bin" >> "$GITHUB_PATH"
       - name: Run CI via TSR
         run: tsr ci
