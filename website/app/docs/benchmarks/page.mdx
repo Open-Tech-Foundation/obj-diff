@@ -4,94 +4,20 @@ description: How @opentf/obj-diff performs on diff size, diff speed, and patch s
 ---
 
 import data from "./results.json";
+import BenchBars from "../../components/BenchBars.jsx";
+import OpCountBars from "../../components/OpCountBars.jsx";
 import { Callout } from "@opentf/afw-docs";
 
-export const PKG = "@opentf/obj-diff";
 export const meta = data.meta;
-export const arraySize = data.meta.arraySize.toLocaleString();
 export const taFactor = data.meta.taFactor;
-export const opRows = data.opCounts.map((row) => ({
-  label: row.label,
-  obj: row.obj.toLocaleString(),
-  micro: row.micro.toLocaleString(),
-}));
-export const diffCols = data.diffTable.scenarios;
-export const diffRows = data.diffTable.rows;
-export const patchCols = data.patchTable.scenarios;
-export const patchRows = data.patchTable.rows;
 
-export function OpCountTable() {
-  return (
-    <table class="bench-table">
-      <thead>
-        <tr><th>Edit on a {arraySize}-element array</th><th class="n">obj-diff</th><th class="n">microdiff</th></tr>
-      </thead>
-      <tbody>
-        {opRows.map((row) => (
-          <tr><td>{row.label}</td><td class="n"><strong>{row.obj}</strong></td><td class="n">{row.micro}</td></tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-export function DiffSpeedTable() {
-  return (
-    <div class="table-scroll">
-      <table class="bench-table">
-        <thead>
-          <tr>
-            <th>Library</th>
-            <th class="n">{diffCols[0]}</th>
-            <th class="n">{diffCols[1]}</th>
-            <th class="n">{diffCols[2]}</th>
-            <th class="n">{diffCols[3]}</th>
-            <th class="n">{diffCols[4]}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {diffRows.map((row) => (
-            <tr>
-              <td>{row.lib === PKG ? <strong>obj-diff</strong> : row.lib}</td>
-              <td class={row.cells[0].best ? "n best" : "n"}>{row.cells[0].text}</td>
-              <td class={row.cells[1].best ? "n best" : "n"}>{row.cells[1].text}</td>
-              <td class={row.cells[2].best ? "n best" : "n"}>{row.cells[2].text}</td>
-              <td class={row.cells[3].best ? "n best" : "n"}>{row.cells[3].text}</td>
-              <td class={row.cells[4].best ? "n best" : "n"}>{row.cells[4].text}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-export function PatchTable() {
-  return (
-    <div class="table-scroll">
-      <table class="bench-table">
-        <thead>
-          <tr>
-            <th>Library (diff + patch)</th>
-            <th class="n">{patchCols[0]}</th>
-            <th class="n">{patchCols[1]}</th>
-            <th class="n">{patchCols[2]}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {patchRows.map((row) => (
-            <tr>
-              <td>{row.lib === PKG ? <strong>obj-diff</strong> : row.lib}</td>
-              <td class={row.cells[0].best ? "n best" : "n"}>{row.cells[0].text}</td>
-              <td class={row.cells[1].best ? "n best" : "n"}>{row.cells[1].text}</td>
-              <td class={row.cells[2].best ? "n best" : "n"}>{row.cells[2].text}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+export const byScenario = (table) =>
+  table.scenarios.map((scenario, idx) => ({
+    scenario,
+    cells: table.rows.map((row) => ({ lib: row.lib, ...row.cells[idx] })),
+  }));
+export const diffGroups = byScenario(data.diffTable);
+export const patchGroups = byScenario(data.patchTable);
 
 # Benchmarks
 
@@ -101,15 +27,15 @@ export function PatchTable() {
 
 Op counts are **deterministic** — they don't depend on the machine. This is where compact array diffs pay off: positional differs emit one operation per shifted element, while `obj-diff` emits one operation per actual edit.
 
-<OpCountTable />
+<OpCountBars rows={data.opCounts} />
 
 Smaller diffs mean smaller audit logs, smaller sync payloads, and smaller undo stacks — see [Use Cases](/docs/use-cases).
 
 ## Diff speed
 
-Average latency per call across modern diffing libraries; each column uses a single unit so the cells are directly comparable, and the fastest cell in each column is highlighted.
+Average latency per call across modern diffing libraries; each scenario uses a single unit so the values are directly comparable, and the fastest library in each scenario is bold. Bars are scaled to the slowest library in that scenario, so compare within a scenario, not across scenarios.
 
-<DiffSpeedTable />
+<BenchBars groups={diffGroups} />
 
 On the `TypedArray` column `obj-diff` is roughly **{taFactor}× faster than microdiff**, because it compares typed arrays natively instead of walking them element-by-element.
 
@@ -123,7 +49,7 @@ Speed alone can mislead: a library that emits a single "the whole value changed"
 
 End-to-end **diff + apply** round-trip, for libraries that can reconstruct the target from their diff. Some need a separate apply package — `just-diff` pairs with `just-diff-apply`, `fast-json-patch` applies its own RFC 6902 ops — whereas `@opentf/obj-diff` ships `diff` and `patch` together.
 
-<PatchTable />
+<BenchBars groups={patchGroups} />
 
 ## Honest trade-offs
 
