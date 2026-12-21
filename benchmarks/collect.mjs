@@ -152,17 +152,61 @@ process.stderr.write('patch round-trip:\n');
 const patchTable = await buildTable(patchLibs, patchRunners, patchScenarios);
 
 // ---------- Diff size (deterministic op counts) ----------
+// One count per library per edit, in each library's own op format:
+// op-array libraries count entries; deep-object-diff (detailedDiff tree)
+// counts leaf entries across added/deleted/updated; jsondiffpatch counts
+// leaf deltas (it also detects the shift; see its Array 10k latency in
+// the speed table for the cost). A library that throws records null,
+// rendered as "—".
+// @adobe/optimized-diff is excluded: its array diff is value-based rather
+// than index-based (it reports {} for a middle removal), so a leaf count
+// would not be comparable patch operations.
 const base = arr();
 const opScenarios = [
   { label: 'Insert 1 element at the front', b: [-1, ...base] },
-  { label: 'Insert 1 element in the middle', b: [...base.slice(0, N / 2), -1, ...base.slice(N / 2)] },
+  { label: 'Insert 1 element in the middle', b: [...base.slice(0, N / 2), -1, ...base.slice(N/2)] },
   { label: 'Remove 1 element from the middle', b: base.filter((_, i) => i !== N / 2) },
-  { label: 'Remove a run of 10 elements', b: [...base.slice(0, N / 2), ...base.slice(N / 2 + 10)] },
+  { label: 'Remove a run of 10 elements', b: [...base.slice(0, N / 2), ...base.slice(N/2 + 10)] },
 ];
+function leafCount(x) {
+  if (Array.isArray(x)) return x.reduce((s, v) => s + leafCount(v), 0);
+  if (x && typeof x === 'object') return Object.values(x).reduce((s, v) => s + leafCount(v), 0);
+  return 1;
+}
+const opCountRunners = {
+  '@opentf/obj-diff': (a, b) => objDiff(a, b).length,
+  microdiff: (a, b) => mdiff(a, b).length,
+  'just-diff': (a, b) => justDiff(a, b).length,
+  'deep-diff-ts': (a, b) => deepDiffTs(a, b).length,
+  'recursive-diff': (a, b) => recursiveDiff(a, b).length,
+  'deep-object-diff': (a, b) => {
+    const d = deepObjectDiff(a, b);
+    return leafCount(d.added) + leafCount(d.deleted) + leafCount(d.updated);
+  },
+  'fast-json-patch': (a, b) => fastJsonPatch.compare(a, b).length,
+  jsondiffpatch: (a, b) => {
+    const delta = jsondiffpatch.diff(a, b);
+    if (!delta) return 0;
+    const walk = (d) => {
+      if (Array.isArray(d)) return 1;
+      let s = 0;
+      for (const [k, v] of Object.entries(d)) if (k !== '_t') s += walk(v);
+      return s;
+    };
+    return walk(delta);
+  },
+};
 const opCounts = opScenarios.map((sc) => ({
   label: sc.label,
-  obj: objDiff(base, sc.b).length,
-  micro: mdiff(base, sc.b).length,
+  counts: Object.fromEntries(
+    Object.entries(opCountRunners).map(([lib, run]) => {
+      try {
+        return [lib, run(base, sc.b)];
+      } catch {
+        return [lib, null];
+      }
+    }),
+  ),
 }));
 
 // TypedArray speedup factor for the prose callout.
