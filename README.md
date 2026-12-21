@@ -288,7 +288,7 @@ The accuracy matrix answers the most important question — whether a library **
 
 ### Speed
 
-See the live [Benchmarks](https://obj-diff.opentechf.org/docs/benchmarks) page: diff speed across eight libraries, diff + patch round-trips, and honest notes on the cases where a positional differ wins. In short — within a whisker of the fastest differ on small objects, roughly 66× faster than `microdiff` on `TypedArray`s (a native compare instead of an element-wise walk), and orders of magnitude ahead of heavyweight libraries like `jsondiffpatch` on large arrays.
+See the live [Benchmarks](https://obj-diff.opentechf.org/docs/benchmarks) page: diff speed across eight libraries, diff + patch round-trips, and honest notes on the cases where a positional differ wins. In short — within a whisker of the fastest differ on small objects, far faster than `microdiff` on `TypedArray`s (a native compare instead of an element-wise walk), and orders of magnitude ahead of heavyweight libraries like `jsondiffpatch` on large arrays.
 
 ### Running Benchmarks Locally
 ```sh
