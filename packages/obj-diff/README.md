@@ -290,30 +290,9 @@ The accuracy matrix answers the most important question — whether a library **
 
 ### Speed
 
-Average latency per call (**bold** = fastest in column; same data as the site charts above and on the live [Benchmarks](https://obj-diff.opentechf.org/docs/benchmarks) page, which also carries honest notes on the cases where a positional differ wins):
+See the live [Benchmarks](https://obj-diff.opentechf.org/docs/benchmarks) page: diff speed across eight libraries, diff + patch round-trips, and honest notes on the cases where a positional differ wins. In short — within a whisker of the fastest differ on small objects, far faster than `microdiff` on `TypedArray`s (a native compare instead of an element-wise walk), and orders of magnitude ahead of heavyweight libraries like `jsondiffpatch` on large arrays.
 
-| Library | 1 prop | Mixed | Deep (9×) | Array 10k | TypedArray 10k |
-| --- | --- | --- | --- | --- | --- |
-| **obj-diff** | **0.947 µs** | 1.64 µs | 1.84 µs | 1.98 ms | **0.018 ms** |
-| microdiff | 1.72 µs | 1.42 µs | **1.09 µs** | 2.58 ms | 3.37 ms |
-| deep-diff-ts | 1.15 µs | **1.02 µs** | 1.89 µs | 0.903 ms | 4.66 ms |
-| deep-object-diff | 3.66 µs | 3.68 µs | 4.89 µs | 7.32 ms | 6.79 ms |
-| just-diff | 2.07 µs | 2.05 µs | 2.91 µs | 4.45 ms | 5.27 ms |
-| @adobe/optimized-diff | 1.20 µs | 2.17 µs | 4.35 µs | **0.038 ms** | 4.25 ms |
-| recursive-diff | 2.45 µs | 2.30 µs | 4.27 µs | 3.20 ms | — |
-| jsondiffpatch | 1.55 µs | 1.75 µs | 1.93 µs | 154 ms | 4.50 ms |
-
-Patch round-trips (diff + apply), for libraries that can reconstruct the target from their diff:
-
-| Library (diff + patch) | 1 prop | Mixed | Array 10k |
-| --- | --- | --- | --- |
-| **obj-diff** | 1.75 µs | 2.35 µs | 2.17 ms |
-| jsondiffpatch | 2.25 µs | 5.40 µs | 162 ms |
-| just-diff + just-diff-apply | 2.23 µs | 2.87 µs | 4.29 ms |
-| deep-diff-ts | 1.35 µs | **1.58 µs** | **1.04 ms** |
-| fast-json-patch | **0.866 µs** | 2.00 µs | 1.98 ms |
-
-In short — within a whisker of the fastest differ on small objects, far faster than `microdiff` on `TypedArray`s (a native compare instead of an element-wise walk), and orders of magnitude ahead of heavyweight libraries like `jsondiffpatch` on large arrays.
+![Patch-speed charts from the docs site: diff + apply round-trip latency bars for five libraries across three scenarios, fastest first, with @opentf/obj-diff in violet](https://raw.githubusercontent.com/Open-Tech-Foundation/obj-diff/main/benchmarks-patch.png)
 
 ### Running Benchmarks Locally
 ```sh
