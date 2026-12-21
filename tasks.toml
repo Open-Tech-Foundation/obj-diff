@@ -3,6 +3,11 @@
 [workspace]
 members = ["apps/*", "packages/*", "website"]
 
+[tasks.site]
+# Launch the docs site dev server (http://localhost:5173).
+run = "esdev start"
+dir = "website"
+
 [tasks."website:dev"]
 run = "esdev start"
 dir = "website"
