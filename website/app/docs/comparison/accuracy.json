@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-10-25",
+    "generatedAt": "2026-12-21",
     "categories": [
       "Nested Objects",
       "Dates",
@@ -8,7 +8,9 @@
       "Maps",
       "Sets",
       "TypedArrays",
-      "Circular References"
+      "Circular References",
+      "BigInt",
+      "Temporal"
     ],
     "regenerate": "tsr benchmarks:collect"
   },
@@ -22,7 +24,9 @@
         "Maps": "pass",
         "Sets": "pass",
         "TypedArrays": "pass",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "pass",
+        "Temporal": "pass"
       }
     },
     {
@@ -34,7 +38,9 @@
         "Maps": "fail",
         "Sets": "fail",
         "TypedArrays": "pass",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "pass",
+        "Temporal": "pass"
       }
     },
     {
@@ -46,7 +52,9 @@
         "Maps": "fail",
         "Sets": "fail",
         "TypedArrays": "pass",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "pass",
+        "Temporal": "fail"
       }
     },
     {
@@ -58,7 +66,9 @@
         "Maps": "fail",
         "Sets": "fail",
         "TypedArrays": "pass",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "pass",
+        "Temporal": "fail"
       }
     },
     {
@@ -70,7 +80,9 @@
         "Maps": "fail",
         "Sets": "fail",
         "TypedArrays": "pass",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "pass",
+        "Temporal": "pass"
       }
     },
     {
@@ -82,7 +94,9 @@
         "Maps": "fail",
         "Sets": "fail",
         "TypedArrays": "fail",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "fail",
+        "Temporal": "fail"
       }
     },
     {
@@ -94,7 +108,9 @@
         "Maps": "fail",
         "Sets": "fail",
         "TypedArrays": "pass",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "pass",
+        "Temporal": "pass"
       }
     },
     {
@@ -106,7 +122,9 @@
         "Maps": "fail",
         "Sets": "fail",
         "TypedArrays": "pass",
-        "Circular References": "pass"
+        "Circular References": "pass",
+        "BigInt": "fail",
+        "Temporal": "fail"
       }
     }
   ]
