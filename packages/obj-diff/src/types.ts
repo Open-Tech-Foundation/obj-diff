@@ -20,6 +20,6 @@ export type DiffResult = {
    * entries use the Map key itself — which can be a value of any type.
    */
   path: Array<unknown>;
-  /** The new value (present for Added and Changed types). */
+  /** The new value (present for Added, Changed and Inserted types). */
   value?: unknown;
 };

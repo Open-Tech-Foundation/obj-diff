@@ -492,7 +492,7 @@ function diffSets(
   // Emit deletions in descending index order so that sequential splice-based
   // removal during patching does not shift the indices of pending deletions.
   for (let i = aArr.length - 1; i >= bArr.length; i--) {
-    result.push({ type: DELETED, path: [...path, i], value: aArr[i] });
+    result.push({ type: DELETED, path: [...path, i] });
   }
 
   for (let i = aArr.length; i < bArr.length; i++) {

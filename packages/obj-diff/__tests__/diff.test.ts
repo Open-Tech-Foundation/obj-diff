@@ -472,17 +472,14 @@ describe("diff", () => {
       {
         path: [2],
         type: 0,
-        value: 3,
       },
       {
         path: [1],
         type: 0,
-        value: 2,
       },
       {
         path: [0],
         type: 0,
-        value: 1,
       },
     ]);
 
