@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-21
+
 ### Fixed
 - **Security:** `patch()` no longer allows prototype pollution via crafted patch paths. An intermediate `"__proto__"` path segment previously walked the inherited accessor onto `Object.prototype`, letting a crafted (e.g. deserialized) op write arbitrary keys process-wide; it now throws unless `"__proto__"` is an own property, and a final `"__proto__"` segment creates an own key instead of setting the result's prototype. Anyone applying diffs derived from untrusted input should upgrade.
 - `deserialize()` now validates the wire op shapes (array root, op objects, integer `type` 0–4, array `path`) and wraps JSON parse failures, throwing `SerializeError` with `INVALID_JSON` / `INVALID_ENVELOPE` codes instead of raw `TypeError`s or silently passing shapeless ops through.
