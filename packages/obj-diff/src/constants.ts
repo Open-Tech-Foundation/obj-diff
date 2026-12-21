@@ -7,8 +7,4 @@ export const INSERTED = 3 as const;
 export const REMOVED = 4 as const;
 
 export type DiffType =
-  | typeof DELETED
-  | typeof ADDED
-  | typeof CHANGED
-  | typeof INSERTED
-  | typeof REMOVED;
+  typeof DELETED | typeof ADDED | typeof CHANGED | typeof INSERTED | typeof REMOVED;
