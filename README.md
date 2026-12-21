@@ -279,12 +279,14 @@ Average latency per call across modern diffing libraries; each scenario uses a s
 
 Op counts don't depend on the machine. This is where compact array diffs pay off — one operation per actual edit, not one per shifted element:
 
-| Edit on a 10,000-element array | `@opentf/obj-diff` | `microdiff` |
-| :--- | :---: | :---: |
-| **Insert 1 element at the front** | **1** | 10,001 |
-| **Insert 1 element in the middle** | **1** | 5,001 |
-| **Remove 1 element from the middle** | **1** | 5,000 |
-| **Remove a run of 10 elements** | **10** | 5,000 |
+| Edit on a 10,000-element array | `@opentf/obj-diff` | `microdiff` | `just-diff` | `fast-json-patch` | `deep-object-diff` | `jsondiffpatch` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Insert 1 element at the front** | **1** | 10,001 | 10,001 | 10,001 | 10,001 | 1 |
+| **Insert 1 element in the middle** | **1** | 5,001 | 5,001 | 5,001 | 5,001 | 1 |
+| **Remove 1 element from the middle** | **1** | 5,000 | 5,000 | 5,000 | 5,000 | 1 |
+| **Remove a run of 10 elements** | **10** | 5,000 | 5,000 | 5,000 | 5,000 | 10 |
+
+`deep-diff-ts` and `recursive-diff` emit the same positional counts as `just-diff`/`microdiff`; `@adobe/optimized-diff` is not counted — its array diff is value-based rather than index-based (see the live chart).
 
 ### Correctness across native types
 
