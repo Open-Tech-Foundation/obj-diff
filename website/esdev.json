@@ -15,6 +15,10 @@
       "options": { "appDir": "app" }
     },
     {
+      "module": "@opentf/afw-docs/build",
+      "export": "codeHighlightPlugin"
+    },
+    {
       "module": "@opentf/afw-cli/ssg",
       "export": "siteOutputPlugin",
       "options": { "root": ".", "target": "web", "prerenderTarget": "site-ssg" }
