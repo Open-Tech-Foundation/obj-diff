@@ -257,6 +257,14 @@ console.log(res.first.x); // 2
 > [!TIP]
 > If you require independent branches after patching, ensure your input objects do not share internal references that are expected to diverge.
 
+### Compared Properties
+
+Only **own enumerable string-keyed** properties are compared (this applies to plain objects and class instances alike). Symbol-keyed and non-enumerable properties are ignored by `diff()`.
+
+### Deep Nesting
+
+Diffing and patching are recursive. Extremely deeply nested values (on the order of ten thousand levels) can exceed the runtime call stack and throw a `RangeError`.
+
 ---
 
 ## 📊 Comprehensive Benchmarks
