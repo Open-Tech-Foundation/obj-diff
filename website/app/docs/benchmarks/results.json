@@ -40,23 +40,28 @@
         "lib": "@opentf/obj-diff",
         "cells": [
           {
-            "text": "0.876 µs",
+            "text": "0.947 µs",
+            "ns": 947.2302997295673,
             "best": true
           },
           {
-            "text": "1.61 µs",
+            "text": "1.64 µs",
+            "ns": 1637.4324253627233,
             "best": false
           },
           {
-            "text": "1.99 µs",
+            "text": "1.84 µs",
+            "ns": 1840.4376017252605,
             "best": false
           },
           {
-            "text": "1.96 ms",
+            "text": "1.98 ms",
+            "ns": 1979795.3392857143,
             "best": false
           },
           {
-            "text": "0.017 ms",
+            "text": "0.018 ms",
+            "ns": 17520.290486653645,
             "best": true
           }
         ]
@@ -65,23 +70,28 @@
         "lib": "microdiff",
         "cells": [
           {
-            "text": "2.24 µs",
+            "text": "1.72 µs",
+            "ns": 1721.5041879507212,
             "best": false
           },
           {
-            "text": "1.38 µs",
+            "text": "1.42 µs",
+            "ns": 1421.6090698242188,
             "best": false
           },
           {
-            "text": "1.13 µs",
+            "text": "1.09 µs",
+            "ns": 1087.2674401324728,
             "best": true
           },
           {
-            "text": "2.34 ms",
+            "text": "2.58 ms",
+            "ns": 2580789.0975609757,
             "best": false
           },
           {
-            "text": "3.72 ms",
+            "text": "3.37 ms",
+            "ns": 3366240.419354839,
             "best": false
           }
         ]
@@ -90,23 +100,28 @@
         "lib": "deep-diff-ts",
         "cells": [
           {
-            "text": "1.11 µs",
+            "text": "1.15 µs",
+            "ns": 1145.475597563244,
             "best": false
           },
           {
-            "text": "1.06 µs",
+            "text": "1.02 µs",
+            "ns": 1018.5922037760416,
             "best": true
           },
           {
-            "text": "2.16 µs",
+            "text": "1.89 µs",
+            "ns": 1892.126708984375,
             "best": false
           },
           {
-            "text": "0.984 ms",
+            "text": "0.903 ms",
+            "ns": 903464.671875,
             "best": false
           },
           {
-            "text": "4.87 ms",
+            "text": "4.66 ms",
+            "ns": 4657317.363636363,
             "best": false
           }
         ]
@@ -115,23 +130,28 @@
         "lib": "deep-object-diff",
         "cells": [
           {
-            "text": "4.03 µs",
+            "text": "3.66 µs",
+            "ns": 3664.8479614257812,
             "best": false
           },
           {
-            "text": "3.50 µs",
+            "text": "3.68 µs",
+            "ns": 3675.5723876953125,
             "best": false
           },
           {
-            "text": "4.79 µs",
+            "text": "4.89 µs",
+            "ns": 4885.518412272136,
             "best": false
           },
           {
-            "text": "10.2 ms",
+            "text": "7.32 ms",
+            "ns": 7324465.230769231,
             "best": false
           },
           {
-            "text": "7.48 ms",
+            "text": "6.79 ms",
+            "ns": 6792111.928571428,
             "best": false
           }
         ]
@@ -140,23 +160,28 @@
         "lib": "just-diff",
         "cells": [
           {
-            "text": "2.16 µs",
+            "text": "2.07 µs",
+            "ns": 2067.1053955078123,
             "best": false
           },
           {
-            "text": "2.14 µs",
+            "text": "2.05 µs",
+            "ns": 2053.3063720703126,
             "best": false
           },
           {
-            "text": "2.65 µs",
+            "text": "2.91 µs",
+            "ns": 2913.3536783854165,
             "best": false
           },
           {
-            "text": "5.34 ms",
+            "text": "4.45 ms",
+            "ns": 4450252.565217392,
             "best": false
           },
           {
-            "text": "5.26 ms",
+            "text": "5.27 ms",
+            "ns": 5272498.947368421,
             "best": false
           }
         ]
@@ -165,23 +190,28 @@
         "lib": "@adobe/optimized-diff",
         "cells": [
           {
-            "text": "1.24 µs",
+            "text": "1.20 µs",
+            "ns": 1196.9971069335938,
             "best": false
           },
           {
-            "text": "2.03 µs",
+            "text": "2.17 µs",
+            "ns": 2174.148291015625,
             "best": false
           },
           {
-            "text": "3.92 µs",
+            "text": "4.35 µs",
+            "ns": 4350.4954020182295,
             "best": false
           },
           {
-            "text": "0.037 ms",
+            "text": "0.038 ms",
+            "ns": 38086.507795100224,
             "best": true
           },
           {
-            "text": "3.91 ms",
+            "text": "4.25 ms",
+            "ns": 4251109,
             "best": false
           }
         ]
@@ -190,23 +220,28 @@
         "lib": "recursive-diff",
         "cells": [
           {
-            "text": "2.01 µs",
-            "best": false
-          },
-          {
             "text": "2.45 µs",
+            "ns": 2446.0350138346353,
             "best": false
           },
           {
-            "text": "4.41 µs",
+            "text": "2.30 µs",
+            "ns": 2300.6502549913193,
             "best": false
           },
           {
-            "text": "2.97 ms",
+            "text": "4.27 µs",
+            "ns": 4271.435648600261,
+            "best": false
+          },
+          {
+            "text": "3.20 ms",
+            "ns": 3202071.606060606,
             "best": false
           },
           {
             "text": "—",
+            "ns": null,
             "best": false
           }
         ]
@@ -215,23 +250,28 @@
         "lib": "jsondiffpatch",
         "cells": [
           {
-            "text": "1.32 µs",
+            "text": "1.55 µs",
+            "ns": 1547.9118819361227,
             "best": false
           },
           {
-            "text": "1.78 µs",
+            "text": "1.75 µs",
+            "ns": 1746.4400227864583,
             "best": false
           },
           {
-            "text": "1.89 µs",
+            "text": "1.93 µs",
+            "ns": 1928.0702681107955,
             "best": false
           },
           {
-            "text": "151 ms",
+            "text": "154 ms",
+            "ns": 154081224.25,
             "best": false
           },
           {
-            "text": "4.22 ms",
+            "text": "4.50 ms",
+            "ns": 4499780.863636363,
             "best": false
           }
         ]
@@ -249,15 +289,18 @@
         "lib": "@opentf/obj-diff",
         "cells": [
           {
-            "text": "1.74 µs",
+            "text": "1.75 µs",
+            "ns": 1752.6576334635417,
             "best": false
           },
           {
-            "text": "2.29 µs",
+            "text": "2.35 µs",
+            "ns": 2352.7970377604165,
             "best": false
           },
           {
-            "text": "2.13 ms",
+            "text": "2.17 ms",
+            "ns": 2165904.254901961,
             "best": false
           }
         ]
@@ -266,15 +309,18 @@
         "lib": "jsondiffpatch",
         "cells": [
           {
-            "text": "2.19 µs",
+            "text": "2.25 µs",
+            "ns": 2247.4895290798613,
             "best": false
           },
           {
-            "text": "4.63 µs",
+            "text": "5.40 µs",
+            "ns": 5404.9302164713545,
             "best": false
           },
           {
-            "text": "136 ms",
+            "text": "162 ms",
+            "ns": 161990055.66666666,
             "best": false
           }
         ]
@@ -283,15 +329,18 @@
         "lib": "just-diff + just-diff-apply",
         "cells": [
           {
-            "text": "2.03 µs",
+            "text": "2.23 µs",
+            "ns": 2231.802435980903,
             "best": false
           },
           {
-            "text": "2.65 µs",
+            "text": "2.87 µs",
+            "ns": 2866.0401407877603,
             "best": false
           },
           {
-            "text": "4.05 ms",
+            "text": "4.29 ms",
+            "ns": 4290428.625,
             "best": false
           }
         ]
@@ -300,15 +349,18 @@
         "lib": "deep-diff-ts",
         "cells": [
           {
-            "text": "1.16 µs",
+            "text": "1.35 µs",
+            "ns": 1353.5093722873264,
             "best": false
           },
           {
-            "text": "1.44 µs",
+            "text": "1.58 µs",
+            "ns": 1575.0370279947917,
             "best": true
           },
           {
-            "text": "1.28 ms",
+            "text": "1.04 ms",
+            "ns": 1039110.2882882883,
             "best": true
           }
         ]
@@ -317,15 +369,18 @@
         "lib": "fast-json-patch",
         "cells": [
           {
-            "text": "0.854 µs",
+            "text": "0.866 µs",
+            "ns": 866.4636393229167,
             "best": true
           },
           {
-            "text": "1.95 µs",
+            "text": "2.00 µs",
+            "ns": 1996.7327769886363,
             "best": false
           },
           {
-            "text": "1.92 ms",
+            "text": "1.98 ms",
+            "ns": 1975815,
             "best": false
           }
         ]

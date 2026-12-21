@@ -93,7 +93,10 @@ async function buildTable(libNames, runners, scenarios, validate) {
   const units = scenarios.map((_, i) => pickUnit(libNames.map((l) => raw[l][i])));
   const rows = libNames.map((lib) => ({
     lib,
-    cells: raw[lib].map((ns, i) => ({ text: fmtIn(ns, units[i]), best: ns != null && ns === best[i] })),
+    // `text` is the display string in the column's shared unit; `ns` is the raw
+    // measured average (null when discarded) so charts can compute bar widths
+    // from reproducible numbers instead of parsing formatted text.
+    cells: raw[lib].map((ns, i) => ({ text: fmtIn(ns, units[i]), ns, best: ns != null && ns === best[i] })),
   }));
   return { scenarios: scenarios.map((s) => s.short), rows };
 }
