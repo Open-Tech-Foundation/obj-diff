@@ -59,6 +59,14 @@ export default function patch<T>(obj: T, patches: Array<DiffResult>): T {
       } else if (current instanceof Set) {
         current = [...current][key as number] as Record<string, unknown>;
       } else {
+        // "__proto__" only resolves when it is an own property; walking the
+        // inherited accessor would land on Object.prototype and let the
+        // final segment write onto it (prototype pollution).
+        if (key === "__proto__" && !Object.hasOwn(current, key)) {
+          throw new TypeError(
+            `patch: invalid path "${p.path.map(String).join(".")}" — "__proto__" is not an own property, cannot resolve it.`,
+          );
+        }
         current = (current as Record<string, unknown>)[key as string] as Record<string, unknown>;
       }
       assertPatchTarget(current, p.path, i + 1);
@@ -113,6 +121,25 @@ function applyValue(
     arr[key as number] = value;
     target.clear();
     for (const v of arr) target.add(v);
+  } else {
+    setOwn(target as Record<string, unknown>, key, value);
+  }
+}
+
+/**
+ * Assigns `key` as an own enumerable data property. Plain assignment of
+ * `"__proto__"` would invoke the prototype setter instead of creating a
+ * key, so that one goes through `defineProperty` — the same result
+ * `JSON.parse` gives (mirrors `setOwn` in `@opentf/serialize`).
+ */
+function setOwn(target: Record<string, unknown>, key: unknown, value: unknown): void {
+  if (key === "__proto__") {
+    Object.defineProperty(target, key, {
+      value,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   } else {
     (target as Record<string | number, unknown>)[key as string] = value;
   }

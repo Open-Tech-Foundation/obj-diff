@@ -185,6 +185,40 @@ describe("patch", () => {
     );
   });
 
+  test("prototype pollution via patch paths is blocked", () => {
+    // An intermediate "__proto__" segment must not walk the inherited
+    // accessor onto Object.prototype.
+    expect(() =>
+      patch({}, [{ type: 1, path: ["__proto__", "polluted"], value: 123 }]),
+    ).toThrow('patch: invalid path "__proto__.polluted" — "__proto__" is not an own property');
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+
+    expect(() =>
+      patch({}, [{ type: 1, path: ["constructor", "prototype", "polluted"], value: 123 }]),
+    ).toThrow("patch: invalid path");
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+
+  test('a final "__proto__" segment creates an own key', () => {
+    const result = patch({}, [{ type: 1, path: ["__proto__"], value: { polluted: 123 } }]);
+    expect(Object.hasOwn(result, "__proto__")).toBe(true);
+    expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
+    expect((result as Record<string, unknown>)["__proto__"]).toEqual({ polluted: 123 });
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+
+  test("nested change under an own __proto__ key is rejected, not polluted", () => {
+    // clone() (from @opentf/std) does not preserve own "__proto__" keys, so
+    // the cloned tree has none to walk; patch must throw rather than
+    // resolve "__proto__" through the inherited accessor.
+    const a = JSON.parse('{"__proto__":{"x":1},"a":1}') as Record<string, unknown>;
+    const b = JSON.parse('{"__proto__":{"x":2},"a":1}') as Record<string, unknown>;
+    expect(() => patch(a, diff(a, b))).toThrow(
+      'patch: invalid path "__proto__.x" — "__proto__" is not an own property',
+    );
+    expect(({} as Record<string, unknown>).x).toBeUndefined();
+  });
+
   test("TypedArray", () => {
     const a = { t: new Uint8Array([1, 2, 3]) };
     const b = { t: new Uint8Array([1, 4, 3]) };
