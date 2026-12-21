@@ -19,7 +19,8 @@
 const PKG = "@opentf/obj-diff";
 
 // One bar/text color pair per library (obj-diff keeps the site violet).
-const BRANDS = {
+// Exported for OpCountBars so both charts color libraries identically.
+export const BRANDS = {
   "@opentf/obj-diff": {
     bar: "bg-violet-600 dark:bg-violet-400",
     text: "text-violet-700 dark:text-violet-300 font-bold",
@@ -61,7 +62,7 @@ const BRANDS = {
     text: "text-cyan-700 dark:text-cyan-300 font-bold",
   },
 };
-const FALLBACK = {
+export const FALLBACK = {
   bar: "bg-zinc-400 dark:bg-zinc-500",
   text: "text-zinc-900 dark:text-zinc-100 font-bold",
 };

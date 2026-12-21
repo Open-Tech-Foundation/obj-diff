@@ -25,7 +25,7 @@ export const patchGroups = byScenario(data.patchTable);
 
 ## Diff size (fewer operations)
 
-Op counts are **deterministic** — they don't depend on the machine. This is where compact array diffs pay off: positional differs emit one operation per shifted element, while `obj-diff` emits one operation per actual edit.
+Op counts are **deterministic** — they don't depend on the machine. This is where compact array diffs pay off: positional differs emit one operation per shifted element, while `obj-diff` emits one operation per actual edit. `jsondiffpatch` also detects the shift (one leaf delta), but see Diff speed below for what that costs on a 10k array. `@adobe/optimized-diff` is not counted here: its array diff is value-based rather than index-based, so its counts are not comparable patch operations.
 
 <OpCountBars rows={data.opCounts} />
 
