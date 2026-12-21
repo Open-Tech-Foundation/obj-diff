@@ -2,7 +2,7 @@
   "plugins": [
     {
       "module": "@opentf/esdev-plugin-afw",
-      "options": { "mode": "ssg", "appDir": "app" }
+      "options": { "appDir": "app" }
     },
     {
       "module": "@opentf/afw-docs/build",
@@ -29,7 +29,7 @@
       },
       "site-ssg": {
         "entry": "ssg.js",
-        "out": ".ssg/ssg.js",
+        "out": "dist/ssg.js",
         "then": "run"
       }
     }
