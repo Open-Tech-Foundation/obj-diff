@@ -185,6 +185,9 @@ const accuracyCases = [
   { name: 'Sets', get: () => [new Set([1, 2]), new Set([2, 3])] },
   { name: 'TypedArrays', get: () => [new Uint8Array([1, 2, 3]), new Uint8Array([1, 4, 3])] },
   { name: 'Circular References', get: () => { const a = { id: 1 }; a.self = a; return [a, { id: 1, self: { id: 2 } }]; } },
+  { name: 'BigInt', get: () => [{ n: 1n }, { n: 2n }] },
+  // collect.mjs runs under Bun (see tasks.toml), which has native Temporal.
+  { name: 'Temporal', get: () => [{ d: Temporal.PlainDate.from('2026-01-01') }, { d: Temporal.PlainDate.from('2026-01-02') }] },
 ];
 
 function hasChanges(result) {
