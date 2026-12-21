@@ -21,8 +21,8 @@ importers:
         specifier: ^0.40.0
         version: 0.40.0(@opentf/afw@0.41.0)
       '@opentf/obj-diff':
-        specifier: ^0.19.1
-        version: 0.19.1
+        specifier: ^0.20.0
+        version: 0.20.0
       '@opentf/std':
         specifier: ^0.20.0
         version: 0.20.0
@@ -505,16 +505,12 @@ packages:
     resolution: {integrity: sha512-P+qHcKnvCYm0ecy8lUmr45bAQGXtc9MCK7t0dsylbdJzBvVWtzafz0jHnRDdIzodqPCv9PPQHuAwF5dUisaD4w==}
     engines: {esdev: '>=0.16.0'}
 
-  '@opentf/obj-diff@0.19.1':
-    resolution: {integrity: sha512-mnb0tPSaPE4rZVi+Yuz0ceKvLo3DkMEK5tlzOqjke1XS28EiU9h+4inNTejZWjgvKBNDEH/dR3t8GCRGpmW9WQ==}
-    engines: {node: '>=16.20.2'}
+  '@opentf/obj-diff@0.20.0':
+    resolution: {integrity: sha512-Zc24jxzh6wevRVCKLAj/FQXuXSnXKmkVMZkNyGjlUHUthfxIKTpHCP/+vAcyDjg1lSwTDs0A/mxicC2tEmLF9A==}
+    engines: {node: '>=20.0.0'}
 
   '@opentf/serialize@0.1.0':
     resolution: {integrity: sha512-kRyYKuQHahHpVMfX1QtxohJuEd/iUkp9VYYUT3w/Oo64K+ONmvx3JB/nFJALHwfDsWKfmDIBMHBUULBWdltaog==}
-
-  '@opentf/std@0.14.1':
-    resolution: {integrity: sha512-QjQgrXpUpt8wjy+dXLmtx9YpYZyyb/T5kn2lDN7jWAMNXnJFDUHh5cWYkxj4knJM8+CKmWDPwPJM/pxSr57ihg==}
-    engines: {node: '>=20.0.0'}
 
   '@opentf/std@0.20.0':
     resolution: {integrity: sha512-CUgFmVWsZzIHZAl6cAkZ4YTCXZl2KgJ5IGoo5ArT6LRCnHT22YQoiwR5gM7CcnGprkZDDpJRpeBnh8XFRd/uHw==}
@@ -1166,14 +1162,12 @@ snapshots:
       '@opentf/afw-build': 0.8.0
       '@opentf/afw-compiler': 0.28.0
 
-  '@opentf/obj-diff@0.19.1':
+  '@opentf/obj-diff@0.20.0':
     dependencies:
       '@opentf/serialize': 0.1.0
-      '@opentf/std': 0.14.1
+      '@opentf/std': 0.20.0
 
   '@opentf/serialize@0.1.0': {}
-
-  '@opentf/std@0.14.1': {}
 
   '@opentf/std@0.20.0': {}
 
