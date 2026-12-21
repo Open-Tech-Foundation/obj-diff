@@ -25,7 +25,7 @@ function pctOf(v, max) {
 }
 
 function BarRow({ label, value, max, hero }) {
-  const bar = hero ? "bg-violet-600 dark:bg-violet-400" : "bg-zinc-400 dark:bg-zinc-500";
+  const bar = hero ? "bg-violet-600 dark:bg-violet-400" : "bg-rose-500 dark:bg-rose-400";
   const text = hero
     ? "text-violet-700 dark:text-violet-300 font-bold"
     : "text-zinc-500 dark:text-zinc-400 font-medium";
@@ -60,19 +60,27 @@ export default function OpCountBars({ rows }) {
   const max = maxOf(rows);
   return (
     <div class="space-y-6">
-      {rows.map((r) => (
-        <div>
-          <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            {r.label}
-          </div>
-          <div role="table" aria-label={r.label}>
-            <div role="rowgroup" class="space-y-2">
-              <BarRow label="obj-diff" value={r.obj} max={max} hero={true} />
-              <BarRow label="microdiff" value={r.micro} max={max} hero={false} />
+      {rows.map((r) => {
+        const entries = [
+          { label: "obj-diff", value: r.obj, hero: true },
+          { label: "microdiff", value: r.micro, hero: false },
+        ];
+        entries.sort((a, b) => a.value - b.value);
+        return (
+          <div>
+            <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              {r.label}
+            </div>
+            <div role="table" aria-label={r.label}>
+              <div role="rowgroup" class="space-y-2">
+                {entries.map((e) => (
+                  <BarRow label={e.label} value={e.value} max={max} hero={e.hero} />
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
       <p class="text-[11px] text-zinc-400 dark:text-zinc-500">
         Bars use a logarithmic scale — the counts are labelled exactly.
       </p>

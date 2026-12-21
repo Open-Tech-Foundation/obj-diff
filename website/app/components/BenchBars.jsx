@@ -2,8 +2,10 @@
 // (benchmarks/collect.mjs -> website/app/docs/benchmarks/results.json),
 // adapted from the ES-Runtime site's BenchChart pattern: each library's
 // average latency renders as a bar width relative to the slowest library
-// in that scenario, with the exact formatted value as text (winner bold).
-// Fully server-rendered at build time; no chart library and no client JS.
+// in that scenario, libraries are ordered fastest-first (discarded cells
+// last), each library has its own brand color, and the exact formatted
+// value renders as text (winner bold). Fully server-rendered at build
+// time; no chart library and no client JS.
 //
 // Data shape: `groups` is one entry per scenario, each with `cells` — one
 // per library in table order: { lib, text, ns, best } (`ns` is the raw
@@ -16,15 +18,65 @@
 
 const PKG = "@opentf/obj-diff";
 
-const HERO = {
-  bar: "bg-violet-600 dark:bg-violet-400",
-  text: "text-violet-700 dark:text-violet-300 font-bold",
+// One bar/text color pair per library (obj-diff keeps the site violet).
+const BRANDS = {
+  "@opentf/obj-diff": {
+    bar: "bg-violet-600 dark:bg-violet-400",
+    text: "text-violet-700 dark:text-violet-300 font-bold",
+  },
+  microdiff: {
+    bar: "bg-rose-500 dark:bg-rose-400",
+    text: "text-rose-700 dark:text-rose-300 font-bold",
+  },
+  "deep-diff-ts": {
+    bar: "bg-sky-500 dark:bg-sky-400",
+    text: "text-sky-700 dark:text-sky-300 font-bold",
+  },
+  "deep-object-diff": {
+    bar: "bg-teal-500 dark:bg-teal-400",
+    text: "text-teal-700 dark:text-teal-300 font-bold",
+  },
+  "just-diff": {
+    bar: "bg-amber-500 dark:bg-amber-400",
+    text: "text-amber-700 dark:text-amber-300 font-bold",
+  },
+  "just-diff + just-diff-apply": {
+    bar: "bg-amber-500 dark:bg-amber-400",
+    text: "text-amber-700 dark:text-amber-300 font-bold",
+  },
+  "@adobe/optimized-diff": {
+    bar: "bg-fuchsia-500 dark:bg-fuchsia-400",
+    text: "text-fuchsia-700 dark:text-fuchsia-300 font-bold",
+  },
+  "recursive-diff": {
+    bar: "bg-emerald-500 dark:bg-emerald-400",
+    text: "text-emerald-700 dark:text-emerald-300 font-bold",
+  },
+  jsondiffpatch: {
+    bar: "bg-orange-500 dark:bg-orange-400",
+    text: "text-orange-700 dark:text-orange-300 font-bold",
+  },
+  "fast-json-patch": {
+    bar: "bg-cyan-500 dark:bg-cyan-400",
+    text: "text-cyan-700 dark:text-cyan-300 font-bold",
+  },
 };
-const OTHER = {
+const FALLBACK = {
   bar: "bg-zinc-400 dark:bg-zinc-500",
   text: "text-zinc-900 dark:text-zinc-100 font-bold",
 };
 const DIM = "text-zinc-500 dark:text-zinc-400 font-medium";
+
+// Fastest first; discarded (null) cells last, ties keep collect order.
+function sortedCells(cells) {
+  const out = [...cells];
+  out.sort((a, b) => {
+    const av = typeof a.ns === "number" ? a.ns : Infinity;
+    const bv = typeof b.ns === "number" ? b.ns : Infinity;
+    return av - bv;
+  });
+  return out;
+}
 
 function maxOf(cells) {
   let max = 0;
@@ -39,6 +91,7 @@ export default function BenchBars({ groups }) {
     <div class="space-y-8">
       {groups.map((g) => {
         const max = maxOf(g.cells);
+        const cells = sortedCells(g.cells);
         return (
           <div>
             <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -59,9 +112,9 @@ export default function BenchBars({ groups }) {
                 </div>
               </div>
               <div role="rowgroup" class="space-y-2">
-                {g.cells.map((c) => {
+                {cells.map((c) => {
                   const hero = c.lib === PKG;
-                  const brand = hero ? HERO : OTHER;
+                  const brand = BRANDS[c.lib] || FALLBACK;
                   const pct = typeof c.ns === "number" ? Math.max((c.ns / max) * 100, 2) : 0;
                   return (
                     <div role="row" class="grid grid-cols-12 items-center gap-2">
