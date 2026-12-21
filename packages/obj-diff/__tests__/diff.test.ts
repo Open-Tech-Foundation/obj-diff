@@ -503,12 +503,10 @@ describe("diff", () => {
       {
         path: ["s", 4],
         type: 0,
-        value: 4,
       },
       {
         path: ["s", 3],
         type: 0,
-        value: 2,
       },
     ]);
   });
