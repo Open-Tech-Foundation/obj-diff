@@ -40,11 +40,40 @@ export function serialize(patches: DiffResult[]): string {
 
 /** Decode a string produced by `serialize` back into a diff with live typed values. */
 export function deserialize(wire: string): DiffResult[] {
-  const raw = JSON.parse(wire) as WireOp[];
-  return raw.map((op) => {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(wire);
+  } catch (e) {
+    throw new SerializeError(
+      "INVALID_JSON",
+      `deserialize: invalid JSON (${e instanceof Error ? e.message : String(e)})`,
+    );
+  }
+  if (!Array.isArray(raw)) {
+    throw new SerializeError("INVALID_ENVELOPE", "deserialize: wire must be a JSON array of ops");
+  }
+  return raw.map((op, i) => {
+    if (typeof op !== "object" || op === null || Array.isArray(op)) {
+      throw new SerializeError("INVALID_ENVELOPE", `deserialize: op ${i} must be an object`);
+    }
+    const { type, path, value, $refs } = op as {
+      type?: unknown;
+      path?: unknown;
+      value?: unknown;
+      $refs?: Refs;
+    };
+    if (!Number.isInteger(type) || (type as number) < 0 || (type as number) > 4) {
+      throw new SerializeError(
+        "INVALID_ENVELOPE",
+        `deserialize: op ${i} has an invalid type (expected an integer 0-4)`,
+      );
+    }
+    if (!Array.isArray(path)) {
+      throw new SerializeError("INVALID_ENVELOPE", `deserialize: op ${i} path must be an array`);
+    }
     const hasValue = "value" in op;
-    const values = hasValue ? decode([op.path, op.value], op.$refs) : decode([op.path], op.$refs);
-    const out: DiffResult = { type: op.type, path: values[0] as unknown[] };
+    const values = hasValue ? decode([path, value], $refs) : decode([path], $refs);
+    const out: DiffResult = { type: type as DiffType, path: values[0] as unknown[] };
     if (hasValue) out.value = values[1];
     return out;
   });

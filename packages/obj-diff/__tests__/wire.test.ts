@@ -199,6 +199,25 @@ describe("wire (serialize / deserialize)", () => {
     expect([...restoredS][0]).toBe(restoredS);
   });
 
+  test("deserialize rejects malformed wire shapes with SerializeError", () => {
+    const throwsCode = (wire: string, code: string): void => {
+      let err: unknown;
+      try {
+        deserialize(wire);
+      } catch (e) {
+        err = e;
+      }
+      expect(err).toBeInstanceOf(SerializeError);
+      expect((err as SerializeError).code).toBe(code);
+    };
+    throwsCode("not json", "INVALID_JSON");
+    throwsCode("{}", "INVALID_ENVELOPE");
+    throwsCode("[{}]", "INVALID_ENVELOPE");
+    throwsCode('[{"type":9,"path":["a"]}]', "INVALID_ENVELOPE");
+    throwsCode('[{"type":1,"path":"a"}]', "INVALID_ENVELOPE");
+    throwsCode("[null]", "INVALID_ENVELOPE");
+  });
+
   test("deserialize throws on an unknown type tag or missing ref", () => {
     expect(() =>
       deserialize('[{"type":2,"path":[],"value":"@1","$refs":{"1":{"_t":"Bogus","_v":1}}}]'),
