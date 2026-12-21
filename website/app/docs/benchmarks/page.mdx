@@ -59,3 +59,23 @@ Benchmarks are only useful when they include the cases you *don't* win:
 - **Large plain numeric arrays**: computing a *minimal* edit script (Myers LCS) costs more than a raw scan, so a positional differ can diff a big plain array faster — the payoff is the far smaller diff `obj-diff` produces. When the edit distance exceeds an internal cap, `obj-diff` falls back to index-by-index comparison to keep worst-case time and memory bounded. See [Caveats](/docs/caveats).
 
 The takeaway: reach for `obj-diff` when you care about **diff quality and correctness across real JS values**, not just raw nanoseconds on flat JSON.
+
+## Reproduce these charts
+
+Every chart on this page is drawn from two generated files — [`results.json`](https://github.com/Open-Tech-Foundation/obj-diff/blob/main/website/app/docs/benchmarks/results.json) on this page and [`accuracy.json`](https://github.com/Open-Tech-Foundation/obj-diff/blob/main/website/app/docs/comparison/accuracy.json) on the [Comparison](/docs/comparison) page. Both are written by [`benchmarks/collect.mjs`](https://github.com/Open-Tech-Foundation/obj-diff/tree/main/benchmarks/collect.mjs) at the repository root; nothing is typed by hand. Each speed cell stores its raw average latency in nanoseconds (`ns`) next to the formatted label and a `best` flag, so the bar widths on this page are recomputed from the JSON alone by the dependency-free [`BenchBars`](https://github.com/Open-Tech-Foundation/obj-diff/blob/main/website/app/components/BenchBars.jsx) and [`OpCountBars`](https://github.com/Open-Tech-Foundation/obj-diff/blob/main/website/app/components/OpCountBars.jsx) components (adapted from the pattern used on the ES-Runtime site — no chart library, everything prerenders to HTML).
+
+To regenerate the data and view the updated charts locally:
+
+```sh
+git clone https://github.com/Open-Tech-Foundation/obj-diff
+cd obj-diff
+pnpm install
+tsr benchmarks:collect   # builds the library, reruns every benchmark, rewrites both JSON files
+tsr site                 # dev server — http://localhost:5173/docs/benchmarks
+```
+
+Notes:
+
+- Run times vary by machine, so the speed bars will differ from this page's; the **op counts are deterministic** and should match exactly.
+- `collect.mjs` discards a speed cell whose diff serializes to roughly the size of the data itself (it isn't a real diff) — those render as an empty bar with `—`, as with `recursive-diff` on `TypedArray`s above.
+- To change what is measured (scenarios, libraries, cases), edit `benchmarks/collect.mjs` and rerun the same command; to change how charts look, edit the two components under `website/app/components/`.
