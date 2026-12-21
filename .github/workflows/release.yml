@@ -1,4 +1,4 @@
-# Generated from release.toml by `release` · sha256:26f699712a0976b1755f3e09dc81992843841cb4b53a5305dccb56b0dc2729bd
+# Generated from release.toml by `release` · sha256:5fcaea6fe1e61bc46d2cf0cbdc4d89d91cc94526b440569a76f78f2dcaeb70e8
 name: Release
 
 on:
@@ -20,14 +20,14 @@ jobs:
       should_release: ${{ steps.check.outputs.should_release }}
       release_opentf_obj_diff: ${{ steps.check.outputs.release_opentf_obj_diff }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Install release
         shell: bash
         env:
-          OTF_RELEASE_VERSION: v0.42.0
-        run: curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/release/v0.42.0/install.sh | bash
+          OTF_RELEASE_VERSION: v0.46.0
+        run: curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/release/v0.46.0/install.sh | bash
       - name: Expose release command
         shell: bash
         run: |
@@ -46,13 +46,14 @@ jobs:
     if: needs.check-release.outputs.release_opentf_obj_diff == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
+          package-manager-cache: false
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - name: Setup
@@ -66,8 +67,8 @@ jobs:
       - name: Install release
         shell: bash
         env:
-          OTF_RELEASE_VERSION: v0.42.0
-        run: curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/release/v0.42.0/install.sh | bash
+          OTF_RELEASE_VERSION: v0.46.0
+        run: curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/release/v0.46.0/install.sh | bash
       - name: Expose release command
         shell: bash
         run: |
@@ -91,20 +92,21 @@ jobs:
       needs.publish-opentf-obj-diff.result != 'cancelled'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
+          package-manager-cache: false
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - name: Install release
         shell: bash
         env:
-          OTF_RELEASE_VERSION: v0.42.0
-        run: curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/release/v0.42.0/install.sh | bash
+          OTF_RELEASE_VERSION: v0.46.0
+        run: curl -fsSL https://raw.githubusercontent.com/Open-Tech-Foundation/release/v0.46.0/install.sh | bash
       - name: Expose release command
         shell: bash
         run: |
