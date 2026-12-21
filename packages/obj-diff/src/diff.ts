@@ -1,4 +1,4 @@
-import { isEql, isPlainObject } from "@opentf/std";
+import { isEqual, isPlainObject } from "@opentf/std";
 import { ADDED, CHANGED, DELETED, INSERTED, REMOVED } from "./constants";
 import { maxEditDistance, myersScript } from "./lcs";
 import type { DiffResult } from "./types";
@@ -317,7 +317,7 @@ function diffWindowPositional(
 function isElemEqual(x: unknown, y: unknown): boolean {
   if (Object.is(x, y)) return true;
   if (x === null || y === null || typeof x !== "object" || typeof y !== "object") return false;
-  return isEql(x, y);
+  return isEqual(x, y);
 }
 
 /** A packed array has no holes and no own non-index properties. */

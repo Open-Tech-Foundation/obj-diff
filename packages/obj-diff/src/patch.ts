@@ -1,4 +1,4 @@
-import { clone, isEql, isTypedArray } from "@opentf/std";
+import { clone, isEqual, isTypedArray } from "@opentf/std";
 import { ADDED, CHANGED, DELETED, INSERTED, REMOVED } from "./constants";
 import type { DiffResult } from "./types";
 
@@ -266,7 +266,7 @@ function resolveMapKey(
   const identified = keyIdentity.get(key);
   if (identified !== undefined && map.has(identified)) return identified;
   for (const k of map.keys()) {
-    if (typeof k === "object" && k !== null && isEql(k, key)) return k;
+    if (typeof k === "object" && k !== null && isEqual(k, key)) return k;
   }
   return key;
 }

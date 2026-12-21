@@ -57,8 +57,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0
       '@opentf/std':
-        specifier: ^0.14.1
-        version: 0.14.1
+        specifier: ^0.20.0
+        version: 0.20.0
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.4.13
@@ -142,8 +142,8 @@ packages:
   '@opentf/serialize@0.1.0':
     resolution: {integrity: sha512-kRyYKuQHahHpVMfX1QtxohJuEd/iUkp9VYYUT3w/Oo64K+ONmvx3JB/nFJALHwfDsWKfmDIBMHBUULBWdltaog==}
 
-  '@opentf/std@0.14.1':
-    resolution: {integrity: sha512-QjQgrXpUpt8wjy+dXLmtx9YpYZyyb/T5kn2lDN7jWAMNXnJFDUHh5cWYkxj4knJM8+CKmWDPwPJM/pxSr57ihg==}
+  '@opentf/std@0.20.0':
+    resolution: {integrity: sha512-CUgFmVWsZzIHZAl6cAkZ4YTCXZl2KgJ5IGoo5ArT6LRCnHT22YQoiwR5gM7CcnGprkZDDpJRpeBnh8XFRd/uHw==}
     engines: {node: '>=20.0.0'}
 
   '@types/bun@1.4.2':
@@ -249,7 +249,7 @@ snapshots:
 
   '@opentf/serialize@0.1.0': {}
 
-  '@opentf/std@0.14.1': {}
+  '@opentf/std@0.20.0': {}
 
   '@types/bun@1.4.2':
     dependencies:

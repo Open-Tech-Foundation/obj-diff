@@ -41,7 +41,7 @@
   },
   "sideEffects": false,
   "engines": {
-    "node": ">=16.20.2"
+    "node": ">=20.0.0"
   },
   "files": [
     "dist"
@@ -57,6 +57,6 @@
   },
   "dependencies": {
     "@opentf/serialize": "^0.1.0",
-    "@opentf/std": "^0.14.1"
+    "@opentf/std": "^0.20.0"
   }
 }
