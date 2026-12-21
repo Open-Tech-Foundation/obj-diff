@@ -100,7 +100,7 @@ export default function BenchBars({ groups }) {
             <div role="table" aria-label={g.scenario}>
               <div
                 role="rowgroup"
-                class="mb-2 grid grid-cols-12 gap-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500"
+                class="mb-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500"
               >
                 <div role="row" class="grid grid-cols-12 gap-2">
                   <div role="columnheader" class="col-span-3">
