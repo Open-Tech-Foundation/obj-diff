@@ -9,7 +9,11 @@ github_release_notes = "curated-changelog"
 [hooks]
 
 [publish.ignore_paths]
-"@opentf/obj-diff" = []
+"@opentf/obj-diff" = [
+    "**/*.md",
+    "packages/obj-diff/__tests__/**",
+    "benchmarks/**",
+]
 
 # esdev builds the package; the publish job needs it before `command` runs.
 [[setup]]
