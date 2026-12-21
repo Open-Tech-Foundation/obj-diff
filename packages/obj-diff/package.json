@@ -51,7 +51,7 @@
     "provenance": true
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.13",
+    "@biomejs/biome": "^2.6.11",
     "@js-temporal/polyfill": "^0.5.1",
     "typescript": "^5.4.5"
   },

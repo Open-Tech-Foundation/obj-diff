@@ -7,18 +7,16 @@
   ],
   "devDependencies": {
     "@adobe/optimized-diff": "^1.0.0",
-    "@types/bun": "^1.4.2",
-    "@types/node": "^25.9.6",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
     "deep-diff-ts": "^1.0.1",
     "deep-object-diff": "^1.1.9",
-    "diff": "^9.0.0",
-    "fast-json-patch": "^3.1.1",
-    "jsondiffpatch": "^0.7.6",
+    "fast-json-patch": "^3.2.0",
+    "jsondiffpatch": "^0.7.7",
     "just-diff": "^6.0.2",
     "just-diff-apply": "^5.5.0",
     "microdiff": "^1.6.0",
     "mitata": "^1.0.34",
-    "recursive-diff": "^1.0.9",
-    "rfc6902": "^5.3.0"
+    "recursive-diff": "^1.0.9"
   }
 }
